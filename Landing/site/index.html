@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- MiniFlix landing page at /miniflix/: links to every app on the server. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MiniFlix</title>
+    <meta name="theme-color" content="#0E0F12" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0e0f12;
+        --surface: #181a1f;
+        --track: #23262d;
+        --ink: #f2efea;
+        --muted: #a7a39c;
+        --accent: #e23636;
+        --gold: #f5a524;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: var(--bg);
+        color: var(--ink);
+        font: 500 16px/1.5 Barlow, system-ui, sans-serif;
+        padding: max(48px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+      }
+
+      main {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0;
+        font: 800 44px/1 "Barlow Condensed", sans-serif;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .tagline {
+        margin: 8px 0 32px;
+        color: var(--muted);
+      }
+
+      /* The red rail with one stop per app, like the timeline in Sacred Timeline. */
+      .apps {
+        position: relative;
+        margin: 0;
+        padding: 0 0 0 28px;
+        list-style: none;
+      }
+
+      .apps::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        left: 6px;
+        width: 4px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+
+      .apps li {
+        position: relative;
+        margin-bottom: 12px;
+      }
+
+      .apps li::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: -28px;
+        width: 16px;
+        height: 16px;
+        margin-top: -8px;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+
+      .app-card {
+        display: block;
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: var(--surface);
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a.app-card:hover,
+      a.app-card:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .app-name {
+        display: block;
+        font: 700 24px/1.2 "Barlow Condensed", sans-serif;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .app-about {
+        display: block;
+        color: var(--muted);
+      }
+
+      .app-card.is-closed {
+        opacity: 0.5;
+      }
+
+      .apps li.is-closed::before {
+        background: var(--track);
+      }
+
+      .badge {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--track);
+        color: var(--muted);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>MiniFlix</h1>
+      <p class="tagline">Apps on this server.</p>
+      <ul class="apps">
+        <li>
+          <a class="app-card" href="/miniflix/sacred-timeline/">
+            <span class="app-name">Sacred Timeline</span>
+            <span class="app-about">Watch the MCU in story order.</span>
+          </a>
+        </li>
+        <!-- When an app goes live, turn its card into a link like the one above. -->
+        <li class="is-closed">
+          <div class="app-card is-closed">
+            <span class="app-name">Switchboard</span>
+            <span class="app-about">Shared message boards for project teams and their agents.</span>
+            <span class="badge">Not open yet</span>
+          </div>
+        </li>
+        <li class="is-closed">
+          <div class="app-card is-closed">
+            <span class="app-name">Respawn</span>
+            <span class="app-about">Game launcher.</span>
+            <span class="badge">Not open yet</span>
+          </div>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

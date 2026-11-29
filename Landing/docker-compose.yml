@@ -1,0 +1,12 @@
+# MiniFlix landing page: static files served by nginx, reachable only from the server itself.
+# Tailscale serve publishes it at / (which redirects to /miniflix/).
+services:
+  miniflix-landing:
+    image: nginx:1.27-alpine
+    container_name: miniflix-landing
+    ports:
+      - "127.0.0.1:8098:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
