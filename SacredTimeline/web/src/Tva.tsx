@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { ANIM_GROUPS, type AnimKey, type AnimPrefs } from './anim'
 import { QUALITY_STYLE, fmtDate, poster, titles, today, type Title } from './data'
 import { NOTIF_KINDS, pushSupported, usePush } from './push'
-import { runTask, type Tva as TvaData } from './store'
+import { pb, runTask, type Tva as TvaData } from './store'
 import { daysOld, fmtBytes, kindOf, useTempad } from './TemPad'
 
 const KIND = { movie: 'Film', series: 'Series', special: 'Special' } as const
@@ -391,7 +391,7 @@ function TempadStorage({ tva, open, onToggle }: { tva: TvaData; open: boolean; o
   const [note, setNote] = useState('')
   const { keepDays, limitGB, lastPrune } = tva.tempad
   useEffect(() => {
-    if (open) fetch('/api/st/tempad/disk').then(r => r.json()).then(d => setDisk(d.free)).catch(() => {})
+    if (open) fetch(pb.buildURL('/api/st/tempad/disk')).then(r => r.json()).then(d => setDisk(d.free)).catch(() => {})
   }, [open])
 
   const sum = (list: { size: number }[]) => list.reduce((s, m) => s + m.size, 0)

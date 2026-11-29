@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { runTask } from './store'
+import { pb, runTask } from './store'
 
 export type Kinds = { releases: boolean; countdown: boolean; episodes: boolean; leaving: boolean; variances: boolean; backup: boolean }
 export const NOTIF_KINDS = [
@@ -43,7 +43,7 @@ export function usePush() {
 
   const enable = async (): Promise<string | null> => {
     if (await Notification.requestPermission() !== 'granted') return 'Notifications are blocked. Allow them in your phone or browser settings.'
-    const res = await fetch('/api/st/push/key').then(r => r.json()).catch(() => null)
+    const res = await fetch(pb.buildURL('/api/st/push/key')).then(r => r.json()).catch(() => null)
     if (!res?.key) return "Couldn't reach the server."
     const reg = await navigator.serviceWorker.ready
     const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toKey(res.key) })

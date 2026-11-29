@@ -2,7 +2,8 @@ import PocketBase, { type RecordModel } from 'pocketbase'
 import { useEffect, useRef, useState } from 'react'
 import { setTitles, type Progress, type Title } from './data'
 
-export const pb = new PocketBase('/')
+// Relative to the app's base path; use pb.buildURL() for any request made outside the client.
+export const pb = new PocketBase(import.meta.env.BASE_URL)
 const progress = pb.collection('progress')
 const ID = 'progressstate01'
 const CACHE = 'st-cache'

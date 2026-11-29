@@ -60,7 +60,7 @@ export const prune = (m: Msg) => tempad.delete(m.id)
 function send(form: FormData, onProgress: (sent: number) => void) {
   return new Promise<void>((ok, fail) => {
     const x = new XMLHttpRequest()
-    x.open('POST', '/api/collections/tempad/records')
+    x.open('POST', pb.buildURL('/api/collections/tempad/records'))
     x.upload.onprogress = e => onProgress(e.loaded)
     x.onload = () => (x.status < 300 ? ok() : fail(new Error(JSON.parse(x.responseText || '{}').message || `Sending failed (${x.status}).`)))
     x.onerror = () => fail(new Error('Sending stopped. Check your connection and try again.'))
