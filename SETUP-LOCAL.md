@@ -26,7 +26,7 @@ Unzip PocketBase into `server/bin/`, so you have `server/bin/pocketbase` (or `po
 ```bash
 cd web
 npm install
-npm run build
+npm run build:local
 cd ..
 ```
 
@@ -47,7 +47,9 @@ cd web
 npm run dev
 ```
 
-Open the address Vite prints. Changes show up instantly, and Vite forwards `/api` calls to PocketBase on port 8090.
+Open the address Vite prints (it ends in `/miniflix/sacred-timeline/`, the same path as on the server). Changes show up instantly, and Vite forwards the API calls to PocketBase on port 8090.
+
+`npm run build:local` builds the app for the root path, so PocketBase can serve it on its own. `npm run build` builds it for `/miniflix/sacred-timeline/`, which is what the server's Docker image uses.
 
 ## Optional features
 

@@ -109,13 +109,37 @@ Start it:
 docker compose up -d --build
 ```
 
-The app only listens on the server itself (`127.0.0.1:8090`). Publish it to your Tailscale devices with HTTPS:
+The app only listens on the server itself (`127.0.0.1:8090`). Every MiniFlix app gets its own path, `/miniflix/<app>`. Publish Sacred Timeline to your Tailscale devices with HTTPS:
 
 ```bash
-sudo tailscale serve --bg 8090
+sudo tailscale serve --bg --set-path /miniflix/sacred-timeline http://127.0.0.1:8090
 ```
 
-Open `https://<server's Tailscale name>` on your phone. On iPhone: Safari → Share → **Add to Home Screen**, then allow notifications from the app.
+Tailscale removes `/miniflix/sacred-timeline` from the request before passing it on, so PocketBase still sees `/api/...`. The web app is built for that path.
+
+Open `https://<server's Tailscale name>/miniflix/sacred-timeline/` on your phone. On iPhone: Safari → Share → **Add to Home Screen**, then open it from the Home Screen and turn notifications on in TVA.
+
+## 6. MiniFlix landing page
+
+A small page at `/miniflix/` links to the apps, and `/` redirects to it. It runs in an nginx container on `127.0.0.1:8098`:
+
+```bash
+cd ~/MiniFlix/Landing
+docker compose up -d
+sudo tailscale serve --bg --set-path / http://127.0.0.1:8098
+```
+
+Tailscale sends each request to the longest matching path, so `/miniflix/sacred-timeline` still goes to the app and everything else goes to the landing page. Check the result with `tailscale serve status`.
+
+Your links:
+
+| Link | What |
+|---|---|
+| `https://<server's Tailscale name>/` | Redirects to `/miniflix/` |
+| `https://<server's Tailscale name>/miniflix/` | Landing page |
+| `https://<server's Tailscale name>/miniflix/sacred-timeline/` | Sacred Timeline |
+
+A new app gets its own `/miniflix/<app>` path with its own `tailscale serve --set-path` line, never a path inside another app.
 
 ## Updating
 
@@ -124,6 +148,8 @@ cd ~/MiniFlix/SacredTimeline
 git pull
 docker compose up -d --build
 ```
+
+The landing page reads its files straight from `Landing/site`, so `git pull` is enough for it.
 
 Your progress lives in `server/pb_data/` and survives updates. Copy that folder somewhere safe now and then, or use the app's GitHub backup.
 

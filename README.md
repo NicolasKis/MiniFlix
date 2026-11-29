@@ -64,14 +64,14 @@ Run these from the `SacredTimeline/` folder.
    ```bash
    cd web
    npm install
-   npm run build
+   npm run build:local
    ```
 3. Start PocketBase, which serves the built app on <http://127.0.0.1:8090>:
    ```bash
    server/bin/pocketbase serve --http=127.0.0.1:8090 --dir=server/pb_data --migrationsDir=server/pb_migrations --publicDir=web/dist
    ```
 
-For live reloading while coding, keep PocketBase running and run `npm run dev` in `web/` (Vite forwards `/api` to port 8090).
+For live reloading while coding, keep PocketBase running and run `npm run dev` in `web/` (Vite forwards the API calls to port 8090).
 
 ### Run it on a server
 
@@ -80,7 +80,7 @@ cd SacredTimeline
 docker compose up -d --build
 ```
 
-The container only listens on `127.0.0.1:8090`; put it behind Tailscale (or another proxy) to reach it from your devices. Optional features read their keys from `server/.env`, which is never committed:
+The container only listens on `127.0.0.1:8090`; put it behind Tailscale (or another proxy) at `/miniflix/sacred-timeline/` to reach it from your devices. The proxy must remove that prefix before passing requests on, as `tailscale serve --set-path` does. Optional features read their keys from `server/.env`, which is never committed:
 
 | Variable | Used for |
 |---|---|
